@@ -203,3 +203,42 @@ body.v30{padding-bottom:72px}
 .v30-tip-c b{font-size:18px!important}
 .v30-tip-c p{font-size:14px!important}
 body.v30.v30-setup{padding-bottom:0}
+
+/* ═══ A — read cards ═══ */
+.v30 .insight-card:not(.v7-unread),.v30 .fol-card:not(.v7-unread),.v30 .shr-card:not(.v7-unread){background:#f6f7f9!important;box-shadow:none!important}
+.v30 .insight-card:not(.v7-unread)::before,.v30 .fol-card:not(.v7-unread)::before,.v30 .shr-card:not(.v7-unread)::before{opacity:.4}
+.v30 .insight-card:not(.v7-unread) .ic-title,.v30 .fol-card:not(.v7-unread) .ic-title,.v30 .shr-card:not(.v7-unread) .ic-title{font-weight:400!important;color:#1f2329}
+.v30 .insight-card:not(.v7-unread) .ic-sum,.v30 .fol-card:not(.v7-unread) .ic-sum,.v30 .shr-card:not(.v7-unread) .ic-sum{color:#6b7280}
+.v30 .insight-card:not(.v7-unread) .ic-sum b,.v30 .fol-card:not(.v7-unread) .ic-sum b,.v30 .shr-card:not(.v7-unread) .ic-sum b{font-weight:500;color:#42474f}
+.v30 .insight-card:not(.v7-unread) .v9-when{color:#9aa0a8;font-weight:400}
+.v30 .insight-card:not(.v7-unread) .btn-pri,.v30 .fol-card:not(.v7-unread) .btn-pri,.v30 .shr-card:not(.v7-unread) .btn-pri{background:#fff!important;color:#1f2329!important;border:1px solid #d0d5dd!important}
+.v30 .insight-card:not(.v7-unread) .btn-pri svg{color:#1f2329}
+.v30 .ic-stat .ic-unit{max-width:210px;margin-left:auto}
+
+/* C — priority colours */
+.v30-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:middle}
+
+/* E — share channels */
+.v30-chs{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.v30-ch{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid #e4e7ec;border-radius:9px;background:#fff;cursor:pointer;text-align:left;color:#42474f}
+.v30-ch:hover{border-color:#98a2b3}
+.v30-ch.on{border-color:#1a73e8;background:#f5f9ff;color:#1a56db}
+.v30-ch span{flex:1;min-width:0}
+.v30-ch b{display:block;font-size:13px;font-weight:600;color:#1f2329}
+.v30-ch small{display:block;font-size:11.5px;color:#6b7280}
+.v30-ch em{font-style:normal;font-weight:700;color:#1a56db}
+.v30-em{width:100%;border:1px solid #d0d5dd;border-radius:8px;padding:8px 10px;font-size:13px;outline:none}
+.v30-sh-more{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 2px;padding-top:12px;border-top:1px solid #eef0f3}
+.v30-sh-more span{font-size:12px;color:#6b7280}
+.v30-sh-more .v30-sp{flex:1}
+.v30-sh-more button{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:#1f2329;background:#fff;border:1px solid #d0d5dd;border-radius:8px;padding:6px 10px;cursor:pointer}
+.v30-sh-more button:hover{background:#f9fafb}
+
+/* G — activity collapsed at the end */
+.v30-act > summary span{font-weight:400;color:#6b7280;margin-left:4px}
+.v30-act-in{padding:4px 0 6px}
+.v30-none{font-size:12.5px;color:#6b7280;margin:6px 0 4px}
+
+/* H — metric named above the numbers */
+.v30-segh{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.v30-mh{font-size:10.5px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:#8a909a}
