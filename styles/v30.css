@@ -14,14 +14,16 @@
 .v30-more:hover{background:#fff1c2}
 #v30-top.more .v30-more svg{transform:rotate(180deg)}
 
-#v30-tabs{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:900;display:flex;gap:4px;padding:4px;background:#1f2329;border-radius:14px;box-shadow:0 10px 30px rgba(17,20,24,.28)}
-#v30-tabs button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:7px 16px;border:0;border-radius:10px;background:transparent;color:#c9ced6;cursor:pointer;text-align:left}
-#v30-tabs button b{font-size:13px;font-weight:600;color:#fff}
-#v30-tabs button span{font-size:11px}
+/* 1 (15 Dec): the mode switch sits at the bottom of the left menu, so it never covers the page */
+#v30-tabs{position:fixed;left:10px;bottom:10px;width:212px;z-index:900;display:flex;gap:3px;padding:3px;background:#1f2329;border-radius:11px;box-shadow:0 6px 18px rgba(17,20,24,.25)}
+#v30-tabs button{flex:1;display:flex;justify-content:center;padding:7px 6px;border:0;border-radius:8px;background:transparent;cursor:pointer}
+#v30-tabs button b{font-size:12.5px;font-weight:600;color:#c9ced6}
+#v30-tabs button span{display:none}
 #v30-tabs button:hover{background:#2c313a}
-#v30-tabs button.on{background:#fff;color:#6b7280}
+#v30-tabs button.on{background:#fff}
 #v30-tabs button.on b{color:#1f2329}
-body.v30{padding-bottom:72px}
+body.v30{padding-bottom:16px}
+#v30-nav .v30-l1,#v30-nav .v30-l2{padding-bottom:60px!important}
 
 /* navigation: one column, level 1 or level 2 */
 .v30 #v27-rail,.v30 #si-subnav{display:none!important}
@@ -102,7 +104,7 @@ body.v30{padding-bottom:72px}
 .v30-starters span{font-size:12px;color:#667085}
 
 /* chat + fixed summary */
-.v30-page.chat{display:flex;flex-direction:column;height:calc(100vh - var(--v30h,48px));padding-top:18px;padding-bottom:86px}
+.v30-page.chat{display:flex;flex-direction:column;height:calc(100vh - var(--v30h,48px));padding-top:18px;padding-bottom:20px}
 .v30-page.chat .v30-head{margin-bottom:12px}
 .v30-split{display:flex;gap:20px;flex:1;min-height:0}
 .v30-chat{flex:1;min-width:0;display:flex;flex-direction:column;background:#fff;border:1px solid #e4e7ec;border-radius:16px;padding:8px 28px 18px}
@@ -246,7 +248,7 @@ body.v30.v30-setup{padding-bottom:0}
 /* ═══ I — Ask Copilot page ═══ */
 .v30-cp #main-col > :not(#v30-cp){display:none!important}
 #v30-cp:empty{display:none}
-.v30-cpage{display:flex;gap:20px;max-width:1240px;margin:0 auto;padding:20px 28px 0;height:calc(100vh - var(--v30h,48px));padding-bottom:86px}
+.v30-cpage{display:flex;gap:20px;max-width:1240px;margin:0 auto;padding:20px 28px 0;height:calc(100vh - var(--v30h,48px));padding-bottom:20px}
 .v30-cp-main{flex:1;min-width:0;display:flex;flex-direction:column;background:#fff;border:1px solid #e4e7ec;border-radius:16px;padding:18px 24px 18px}
 .v30-cp-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .v30-cp-head h1{font-size:20px;font-weight:700;color:#101828}

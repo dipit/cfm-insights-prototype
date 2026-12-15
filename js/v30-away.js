@@ -62,3 +62,29 @@ if(V30_ON){
   const _v30GoW = v30Go;
   v30Go = function(){ v30WbClose(); const r = _v30GoW.apply(this, arguments); setTimeout(v30NavFit, 60); return r; };
 }
+
+/* ── 15 Dec follow-ups, approved by Dipit ──
+   2  One way to close an insight everywhere: "Mark as done" in the drill-down becomes the same archive icon.
+   3  A first-time user has shared nothing yet, so "Shared by me" is empty in the first-time journeys. */
+let v30ByMeKeep = null;
+if(V30_ON){
+  const _v30SJ3 = setJourney;
+  setJourney = function(state){
+    const first = state==='first-ready' || state==='not-setup';
+    if(first && !v30ByMeKeep){ v30ByMeKeep = V26_BYME.splice(0, V26_BYME.length); }
+    if(!first && v30ByMeKeep){ V26_BYME.push(...v30ByMeKeep); v30ByMeKeep = null; }
+    const r = _v30SJ3.apply(this, arguments);
+    if(typeof v26Counts==='function') v26Counts();
+    return r;
+  };
+  let v30Raf3 = 0;
+  new MutationObserver(()=>{ if(v30Raf3) return; v30Raf3 = requestAnimationFrame(()=>{ v30Raf3 = 0;
+    document.querySelectorAll('#investigate-panel .v9-acts, #followed-panel .v9-acts, #shared-panel .v9-acts').forEach(a=>{
+      const id = a.dataset.v9Acts; if(!id) return;
+      a.querySelectorAll('button').forEach(b=>{ if(/Mark as done/.test(b.textContent) && b.style.display!=='none'){
+        b.style.display = 'none';
+        if(!a.querySelector('[data-v30-arch]')) b.insertAdjacentHTML('afterend', `<button class="v9-ib" data-v30-arch title="Archive" onclick="v3DismissMenu(event,'${id}')"><svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 5h18v4H3zM5 9v10a2 2 0 002 2h10a2 2 0 002-2V9M10 13h4"/></svg></button>`);
+      }});
+    });
+  }); }).observe(document.body, {childList:true, subtree:true});
+}

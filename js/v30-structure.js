@@ -78,7 +78,7 @@ function v30BuildBar(){
       <button class="v30-more" id="v30-more-btn" onclick="document.getElementById('v30-top').classList.toggle('more');v30Fit()">Other views ${v30Svg('chev',13)}</button>
     </div>`);
   document.body.insertAdjacentHTML('beforeend', `<div id="v30-tabs" role="tablist" aria-label="Prototype mode">
-      ${Object.entries(V30_MODES).map(([k,m])=>`<button role="tab" data-mode="${k}" onclick="v30Go('${k}')"><b>${m.label}</b><span>${m.sub}</span></button>`).join('')}
+      ${Object.entries(V30_MODES).map(([k,m])=>`<button role="tab" data-mode="${k}" title="${m.sub}" onclick="v30Go('${k}')"><b>${m.label}</b><span>${m.sub}</span></button>`).join('')}
     </div>`);
   // the old journey buttons stay working; they just move under "Other views"
   document.addEventListener('click', e=>{
