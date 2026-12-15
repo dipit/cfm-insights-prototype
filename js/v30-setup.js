@@ -310,14 +310,16 @@ const V30_TOUR = [
   [['#v30-nav [data-al="al-mine"]','#v30-nav [data-al="al-shared"]','#v30-nav [data-al="al-byme"]'],'Alerts','Alerts tell you straight away when something you’re watching needs action, like a sharp drop in satisfaction. You set them up with your feed, and they’re listed here, separate from your insights.'],
   ['#v30-customise','Customise your feed','Change your goals, key metrics, update frequency and alerts at any time, so your feed shows what matters to you.']
 ];
+let v30T = V30_TOUR;                  // the walk-through being shown (the first-visit one, or a shorter one)
 function v30Tour(i){
   v24TourI = i;
   let o = document.getElementById('v24-tour');
-  if(i<0 || i>=V30_TOUR.length){ if(o) o.remove(); v24TourI = -1; return; }
-  const [sel, title, text] = V30_TOUR[i];
+  if(i<0 || i>=v30T.length){ if(o) o.remove(); v24TourI = -1; return; }
+  const [sel, title, text, pre] = v30T[i];
+  if(pre && v30TourPre!==i){ v30TourPre = i; pre(); return setTimeout(()=>v30Tour(i), 450); }
   if(!o){ o = document.createElement('div'); o.id = 'v24-tour'; document.body.appendChild(o); }
-  const acts = `<div class="v24-acts"><button class="v24-skip" onclick="v24Tour(-1)">Skip</button>${i>0?`<button class="v14-b" onclick="v24Tour(${i-1})">Back</button>`:''}<button class="v14-b pri" onclick="v24Tour(${i+1})">${i===V30_TOUR.length-1?'Done':'Next'}</button></div>`;
-  const head = `<p class="v24-k">${i+1} of ${V30_TOUR.length}</p><b>${title}</b><p>${text}</p>`;
+  const acts = `<div class="v24-acts"><button class="v24-skip" onclick="v24Tour(-1)">Skip</button>${i>0?`<button class="v14-b" onclick="v24Tour(${i-1})">Back</button>`:''}<button class="v14-b pri" onclick="v24Tour(${i+1})">${i===v30T.length-1?'Done':'Next'}</button></div>`;
+  const head = `<p class="v24-k">${i+1} of ${v30T.length}</p><b>${title}</b><p>${text}</p>`;
   if(!sel){
     v30TourLast = i;
     o.innerHTML = `<div class="v30-dim"></div><div class="v24-tip v30-tip-c">${head}${acts}</div>`; return;
@@ -335,13 +337,13 @@ function v30Tour(i){
   o.innerHTML = `<div class="v24-hole" style="top:${r.top-pad}px;left:${r.left-pad}px;width:${r.right-r.left+pad*2}px;height:${r.bottom-r.top+pad*2}px"></div>
     <div class="v24-tip" style="${pos}">${head}${acts}</div>`;
 }
-let v30TourLast = 0;
+let v30TourLast = 0, v30TourPre = -1;
 
 // one Insights icon everywhere: the lightbulb replaces the star on the "feed is ready" banner
 (function(){ const b = document.getElementById('first-ready-banner'); const s = b && b.querySelector('svg'); if(V30_ON && s) s.outerHTML = `<span style="color:#1a56db;display:inline-flex">${v30Svg('insight',18)}</span>`; })();
 if(V30_ON){
   v24Tour = v30Tour;
-  v24Welcome = function(){ v30TourLast = 0; v30Tour(0); };
+  v24Welcome = function(){ v30T = V30_TOUR; v30TourLast = 0; v30TourPre = -1; v30Tour(0); };
   v26App = function(k){ if(k==='insights'){ v30L2('seg-insights'); return; } v30L1(k); };
   // the first-insights banner's "customise your feed" link reopens the chat
   document.addEventListener('click', e=>{ const a = e.target.closest('#first-ready-banner a, #first-ready-banner [onclick*="configure"]'); if(a){ e.preventDefault(); e.stopPropagation(); v30SetupEdit(); } }, true);
