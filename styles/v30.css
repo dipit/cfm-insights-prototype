@@ -496,3 +496,5 @@ body.v30.v30-setup{padding-bottom:0}
 .v30 .v30-plat{position:relative;padding-right:16px}
 .v30 .v30-plat span{overflow:visible;letter-spacing:-.1px}
 .v30 .v30-i .v30-tri{position:absolute;right:6px;font-style:normal;font-size:10px;color:#42474f}
+/* drill-down Archive button with its label */
+.v30 .v9-ib.v30-arch-l{width:auto;display:inline-flex;align-items:center;gap:6px;padding:0 10px;font-size:13px;font-weight:500;color:#1f2329}
