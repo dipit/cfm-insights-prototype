@@ -157,6 +157,12 @@ function v30NavLevel(n){
   nav.querySelectorAll('[data-l1]').forEach(b=>b.classList.toggle('active', b.dataset.l1==='insights' && n===1));
 }
 function v30L1(k){
+  // leaving the setup screens for another menu item closes them; Insights & alerts brings a first-time user back to setup
+  if(document.body.classList.contains('v30-setup') && k!=='settings' && typeof v30SetupLeave==='function'){
+    if(k==='insights' && typeof V30S!=='undefined' && V30S.mode!=='admin' && V30S.phase!=='gone'){ v30Mark('insights'); return; }
+    v30SetupLeave();
+  }
+  if(k==='insights' && v30Mode==='self' && v30J==='first' && typeof v30SetupEnter==='function' && !window.v30Built){ v30SetupEnter(); return; }
   if(k==='insights'){ v30NavLevel(2); v26Ph(null); segNav('insights'); return; }
   if(k==='help'){ v30NavLevel(2); v26Ph(null); segNav('insights'); setTimeout(()=>v24Tour(0), 300); return; }
   if(k==='copilot' && typeof v30Copilot==='function'){ v30Copilot(); v30Mark(k); return; }

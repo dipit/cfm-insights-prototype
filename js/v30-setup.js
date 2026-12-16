@@ -87,7 +87,7 @@ function v30Root(){
   return r;
 }
 function v30SetupEnter(){
-  V30S = v30Fresh();
+  V30S = v30Fresh(); window.v30Built = false;
   if(typeof closeInvestigatePanel==='function') closeInvestigatePanel(true);
   setJourney('not-setup');
   document.body.classList.add('v30-setup');
@@ -363,6 +363,7 @@ function v30Build(){
 }
 function v30Ready(){
   if(V30S.phase!=='building') return;
+  window.v30Built = true;
   v30SetupLeave();
   v30NavLevel(2);
   setJourney('first-ready');           // first insights + "Your insights feed is ready" banner; the walk-through starts
