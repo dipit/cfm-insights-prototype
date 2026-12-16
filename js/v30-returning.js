@@ -26,7 +26,7 @@ function v30Seed(state){
   }
   if(typeof insightActivity!=='undefined' && insightActivity['INS-01']) insightActivity['INS-01'].events = insightActivity['INS-01'].events.filter(e=>!(e.type==='share' && /Anish/.test(e.by)));
   if(typeof FOLLOW_TRACK!=='undefined' && FOLLOW_TRACK['INS-01']){ const r = FOLLOW_TRACK['INS-01'].rows; r[r.length-1].what = 'The action plan was completed'; }
-  ['renderFollowedTab','updateFollowedBadge','applyFeedVisibility'].forEach(f=>{ try{ if(typeof window[f]==='function') window[f](); }catch(e){} });
+  ['renderFollowedTab','updateFollowedBadge','updateSharedBadge','applyFeedVisibility'].forEach(f=>{ try{ if(typeof window[f]==='function') window[f](); }catch(e){} });
   if(typeof v28Sync==='function') try{ v28Sync(); }catch(e){}
   // 4e: the shared card itself no longer talks about your store
   document.querySelectorAll('.insight-card[data-id="CTY-01"] .ic-sum, .shr-card .ic-sum, .fol-card .ic-sum').forEach(e=>{ if(/The same spike is visible at your store\./.test(e.innerHTML)) e.innerHTML = e.innerHTML.replace(/\s*The same spike is visible at your store\./,''); });

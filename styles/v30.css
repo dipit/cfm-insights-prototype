@@ -464,3 +464,7 @@ body.v30.v30-setup{padding-bottom:0}
 .v30-mft a{color:#1d4ed8}
 .v30-setup #v30-n-l1{display:none}
 .v30-pt em{white-space:nowrap}
+/* 2 (16 Dec): a first-time user has no alerts yet */
+.v30-new #v30-nav [data-al] .v30-c{visibility:hidden}
+.v30 #card-grid .ic-stat{min-width:230px}
+.v30 #card-grid .ic-stat .ic-unit{max-width:230px}

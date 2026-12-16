@@ -71,6 +71,7 @@ if(V30_ON){
   const _v30SJ3 = setJourney;
   setJourney = function(state){
     const first = state==='first-ready' || state==='not-setup';
+    document.body.classList.toggle('v30-new', first);
     if(first && !v30ByMeKeep){ v30ByMeKeep = V26_BYME.splice(0, V26_BYME.length); }
     if(!first && v30ByMeKeep){ V26_BYME.push(...v30ByMeKeep); v30ByMeKeep = null; }
     const r = _v30SJ3.apply(this, arguments);
@@ -87,4 +88,12 @@ if(V30_ON){
       }});
     });
   }); }).observe(document.body, {childList:true, subtree:true});
+}
+
+/* 3 (16 Dec): two Copilot entry points, clearly named — the feed's button asks about this page; Ask Copilot in the menu covers all responses */
+if(V30_ON){
+  const a = document.getElementById('v3-ask');
+  if(a){ const t = [...a.childNodes].reverse().find(n=>n.nodeType===3 && n.textContent.trim()); if(t) t.textContent = ' Ask about this page'; else a.insertAdjacentText('beforeend',' Ask about this page'); }
+  const st = V30_TOUR.find(s=>s[0]==='#v3-ask');
+  if(st){ st[1] = 'Ask about this page'; st[2] = 'Ask Copilot about the insights on this page, for example “Summarise this week’s insights”. For questions about all your survey responses, use Ask Copilot in the main menu.'; }
 }

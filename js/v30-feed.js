@@ -10,15 +10,15 @@
 
 /* B — the number on each card, spelled out (figures as already used in each insight's drill-down) */
 const V30_NUMS = {
-  'CTY-01':{u:'payment-failure mentions in 9 of 42 KSA stores on 14–15 Sep, against about 6 in a usual week'},
-  'INS-05':{u:'payment-failure mentions on 14–15 Sep, against about 1 in a usual week'},
-  'INS-04':{u:'lower cleanliness score: 7.4 out of 10 in Jun–Sep, against 8.0 in Feb–May'},
-  'AL-03': {u:'more late-delivery complaints in the last 12 weeks than in the 12 weeks before'},
+  'CTY-01':{u:'payment-failure mentions in 9 KSA stores, vs about 6 a week'},
+  'INS-05':{u:'payment-failure mentions on 14–15 Sep, vs about 1 a week'},
+  'INS-04':{u:'lower cleanliness score: 7.4 vs 8.0 out of 10 in Feb–May'},
+  'AL-03': {u:'more late-delivery complaints than the previous 12 weeks'},
   'INS-06':{u:'staff helpfulness, out of 10', d:'vs 8.8 in Feb–May'},
   'INS-01':{u:'overall satisfaction, out of 10', d:'vs 9.23 in Feb–May'},
-  'SHW-01':{u:'of detractors at RT SHUWAIKH mention fitting-room waits, Jun–Sep'},
+  'SHW-01':{u:'of detractors mention fitting-room waits, Jun–Sep'},
   'FOL-01':{u:'weekend checkout score, out of 10'},
-  'FOL-02':{u:'points lower fitting-room help score for first-time shoppers than returning shoppers'}
+  'FOL-02':{u:'points lower fitting-room help for first-time shoppers'}
 };
 function v30Nums(root){
   if(!V30_ON) return;
