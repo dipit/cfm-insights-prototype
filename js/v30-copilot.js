@@ -70,7 +70,7 @@ function v30CpRender(scroll){
     <section class="v30-cp-main">
       <div class="v30-cp-head"><h1>Ask Copilot</h1>
         <div class="v30-cp-scope" role="group" aria-label="Which surveys to ask about">${V30_CP_SCOPES.map(([k,l])=>`<button class="${S.scope===k?'on':''}" onclick="V30CP.scope='${k}';v30CpRender()">${l}</button>`).join('')}</div></div>
-      <p class="v30-cp-me">${v30Svg('copilot',14)}Answers are tailored to you as <b>store manager</b>, using your goals: fix store problems and coach staff. <button onclick="v30SetupEdit()">Change</button></p>
+      <p class="v30-cp-me">${v30Svg('copilot',14)}Answers are tailored to you as <b>store manager</b>, using your goals: fix store problems and coach staff. <button onclick="v30CpChange()">Change</button></p>
       <div class="v30-cp-thread" id="v30-cp-thread">
         ${S.msgs.length ? msgs : `<div class="v30-cp-empty"><span class="v30-bulb">${v30Svg('copilot',24)}</span>
           <h2>Ask anything about your survey responses</h2><p>Copilot reads every response in ${S.scope==='all'?'all your surveys':v30E(sname(S.scope))}, tells you what it found, and shows the responses and insights behind each answer.</p>
@@ -101,4 +101,15 @@ if(V30_ON){
   const _v30cpL2 = v30L2; v30L2 = function(){ v30CpLeave(); return _v30cpL2.apply(this, arguments); };
   const _v30cpGo = v30Go; v30Go = function(){ v30CpLeave(); return _v30cpGo.apply(this, arguments); };
   const _v30cpNav = v30NavLevel; v30NavLevel = function(n){ const r = _v30cpNav.apply(this, arguments); if(n===2) v30CpLeave(); return r; };
+}
+
+/* "Change" opens the user's setup; Cancel or Save brings them back here */
+function v30CpChange(){
+  v30CpLeave();
+  if(v30Mode==='self' && v30J==='first' && !window.v30Built){ v30SetupEnter(); return; }
+  v30SetupEdit(); V30S.back = 'copilot';
+}
+if(V30_ON){
+  const _v30SL = v30SetupLeave;
+  v30SetupLeave = function(){ const back = V30S && V30S.back; const r = _v30SL.apply(this, arguments); if(back==='copilot'){ V30S.back = null; v30Copilot(); v30Mark('copilot'); } return r; };
 }
