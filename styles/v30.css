@@ -468,3 +468,21 @@ body.v30.v30-setup{padding-bottom:0}
 .v30-new #v30-nav [data-al] .v30-c{visibility:hidden}
 .v30 #card-grid .ic-stat{min-width:230px}
 .v30 #card-grid .ic-stat .ic-unit{max-width:230px}
+/* Ask Copilot: survey picker that scales to many surveys */
+.v30-dd{position:relative}
+.v30-ddb{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border:1px solid #d0d5dd;border-radius:8px;background:#fff;font-size:13px;color:#475467;cursor:pointer}
+.v30-ddb b{color:#101828;font-weight:600}
+.v30-dd.open .v30-ddb svg{transform:rotate(180deg)}
+.v30-ddm{position:absolute;right:0;top:40px;z-index:40;width:340px;background:#fff;border:1px solid #e4e7ec;border-radius:12px;box-shadow:0 12px 32px rgba(16,24,40,.16);padding:10px}
+.v30-ddm input[id]{width:100%;border:1px solid #d0d5dd;border-radius:8px;padding:7px 10px;font-size:13px;outline:none;margin-bottom:6px}
+.v30-ddo{display:flex;align-items:center;gap:10px;padding:7px 6px;border-radius:7px;cursor:pointer;font-size:13px;color:#101828}
+.v30-ddo:hover{background:#f9fafb}
+.v30-ddo input{accent-color:#101828}
+.v30-ddo span{flex:1}
+.v30-ddo small{font-size:11.5px;color:#667085}
+.v30-ddo.all{border-bottom:1px solid #eaecf0;border-radius:7px 7px 0 0;font-weight:600;margin-bottom:2px}
+.v30-ddm{max-height:420px;overflow:auto}
+.v30-ddf{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #eaecf0;padding-top:8px;margin-top:4px;font-size:12px;color:#667085}
+.v30-ddf .v30-btn{height:30px;padding:0 12px;font-size:12.5px}
+.v30-cp-me{display:block!important}
+.v30-cp-me svg{display:inline;vertical-align:-2px;margin-right:4px}

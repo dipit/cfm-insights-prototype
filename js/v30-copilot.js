@@ -6,7 +6,29 @@
    choosing the scope of a question, and answers tailored to the person's role and goals.
    Answers and responses reuse the prototype's existing sample content. ═══ */
 
-const V30_CP_SCOPES = [['all','All my surveys'],['store','Store experience survey'],['online','Online experience survey'],['returns','Returns & exchanges survey']];
+const V30_CP_SCOPES = [['all','All my surveys'],['store','Store experience survey',261],['online','Online experience survey',184],['returns','Returns & exchanges survey',97],
+  /* sample surveys added to show the picker with many surveys (see "About the data") */
+  ['click','Click & collect survey',128],['app','Mobile app survey',312],['loyalty','Loyalty programme survey',76],['opening','Store opening survey',54],
+  ['gift','Gift card survey',41],['kids','Kids section survey',33],['fit','Fitting-room pilot survey',22],['care','Customer care survey',158]];
+const V30_CP_ALL = V30_CP_SCOPES.slice(1).map(s=>s[0]);
+let V30CPdd = {open:false, q:''};
+const v30CpSel = ()=>V30CP.scope==='all' ? V30_CP_ALL : V30CP.scope;
+function v30CpScopeLabel(){ const s = v30CpSel(); return V30CP.scope==='all' ? 'All my surveys' : s.length===1 ? V30_CP_SCOPES.find(x=>x[0]===s[0])[1] : `${s.length} of ${V30_CP_ALL.length} surveys`; }
+function v30CpScopeText(){ const s = v30CpSel(); if(V30CP.scope==='all') return 'all your surveys'; const n = s.map(k=>V30_CP_SCOPES.find(x=>x[0]===k)[1].replace(/ survey$/,'')); return n.length>2 ? `${n.slice(0,2).join(', ')} and ${n.length-2} more surveys` : n.join(' and ') + (n.length>1?' surveys':' survey'); }
+function v30CpPick(k){
+  if(k==='all'){ V30CP.scope = V30CP.scope==='all' ? [] : 'all'; }
+  else { let s = V30CP.scope==='all' ? V30_CP_ALL.slice() : V30CP.scope.slice(); const i = s.indexOf(k); if(i>-1) s.splice(i,1); else s.push(k); V30CP.scope = s.length===V30_CP_ALL.length ? 'all' : s; }
+  v30CpRender(); const q = document.getElementById('v30-dd-q'); if(q) q.focus();
+}
+function v30CpDD(){
+  const sel = v30CpSel(), q = V30CPdd.q.toLowerCase();
+  return `<div class="v30-dd${V30CPdd.open?' open':''}"><button class="v30-ddb" onclick="V30CPdd.open=!V30CPdd.open;v30CpRender()"><span>Surveys:</span> <b>${v30E(v30CpScopeLabel())}</b> ${v30Svg('chev',14)}</button>
+    ${V30CPdd.open ? `<div class="v30-ddm"><input id="v30-dd-q" placeholder="Search surveys" value="${v30E(V30CPdd.q)}" oninput="V30CPdd.q=this.value;v30CpRender();const i=document.getElementById('v30-dd-q');i.focus();i.setSelectionRange(i.value.length,i.value.length)">
+      ${q?'':`<label class="v30-ddo all"><input type="checkbox" ${V30CP.scope==='all'?'checked':''} onchange="v30CpPick('all')"><span>All my surveys</span><small>${V30_CP_ALL.length}</small></label>`}
+      ${V30_CP_SCOPES.slice(1).filter(s=>s[1].toLowerCase().includes(q)).map(([k,l,n])=>`<label class="v30-ddo"><input type="checkbox" ${sel.includes(k)?'checked':''} onchange="v30CpPick('${k}')"><span>${v30E(l)}</span><small>${n} responses</small></label>`).join('') || '<p class="v30-cp-none">No surveys match.</p>'}
+      <div class="v30-ddf"><span>${V30CP.scope==='all'?'All':sel.length} selected</span><button class="v30-btn pri" ${sel.length?'':'disabled'} onclick="V30CPdd.open=false;V30CPdd.q='';v30CpRender()">Done</button></div></div>` : ''}</div>`;
+}
+document.addEventListener('click', e=>{ if(!e.target.isConnected) return; if(V30CPdd.open && !e.target.closest('.v30-dd') && document.getElementById('v30-cp')){ V30CPdd.open = false; V30CPdd.q = ''; v30CpRender(); } });
 const V30_CP_STARTERS = ['Why did satisfaction change this period?','What are people saying about checkout and payments?','What do unhappy shoppers mention most?','Which part of the visit is rated lowest right now?'];
 let V30CP = {scope:'all', msgs:[], f:{sent:'all', survey:'all', topic:'all', q:''}, focus:null};
 
@@ -37,12 +59,12 @@ function v30CpLeave(){ document.body.classList.remove('v30-cp'); const r = docum
 
 function v30CpAsk(q){
   q = (q || (document.getElementById('v30-cp-in')||{}).value || '').trim(); if(!q) return;
-  const scope = V30_CP_SCOPES.find(s=>s[0]===V30CP.scope)[1];
+  const scope = v30CpScopeText(), sel = v30CpSel(), resp = sel.reduce((n,k)=>n+V30_CP_SCOPES.find(x=>x[0]===k)[2],0);
   let ans = typeof v17AnswerFor==='function' ? v17AnswerFor(q) : {a:'<p>…</p>', src:''};
   if(/why did satisfaction change/i.test(q) && typeof V17_ANS!=='undefined') ans = v17AnswerFor('overall satisfaction score');
   const topics = (V30_CP_TOPIC.find(([re])=>re.test(q))||[null,[]])[1];
-  const n = v30CpResponses().filter(r=>topics.indexOf(r.t)>-1 && (V30CP.scope==='all' || r.v===V30CP.scope)).length;
-  V30CP.msgs.push({q, a:ans.a, src:ans.src, ins:ans.ins||[], scope, topics, n});
+  const n = v30CpResponses().filter(r=>topics.indexOf(r.t)>-1 && sel.includes(r.v)).length;
+  V30CP.msgs.push({q, a:ans.a, src:ans.src, ins:ans.ins||[], scope, resp, topics, n});
   V30CP.focus = topics.length ? topics : null;
   v30CpRender(true);
 }
@@ -57,27 +79,27 @@ function v30CpRender(scroll){
   const S = V30CP, F = S.f;
   const msgs = S.msgs.map((m,i)=>`<div class="v30-cp-q"><p>${v30E(m.q)}</p></div>
     <div class="v30-msg">${v30Logo()}<div class="v30-cp-a">${m.a}
-      <p class="v30-cp-src"><b>Based on</b> ${v30E(m.src)}${m.scope!=='All my surveys'?` · asked about ${v30E(m.scope)}`:''}</p>
+      <p class="v30-cp-src"><b>Based on</b> ${v30E(m.scope.charAt(0).toUpperCase()+m.scope.slice(1))} · ${m.resp.toLocaleString()} responses · 01 Jun – 23 Sep</p>
       <div class="v30-cp-links">${m.n?`<button onclick="v30CpFocus(${i})">${v30Svg('list',14)}Read the ${m.n} responses behind this</button>`:''}
         ${m.ins.filter(id=>INSIGHT_META[id]).map(id=>`<button onclick="v30CpOpenInsight('${id}')">${v30Svg('insight',14)}${v30E(INSIGHT_META[id].title)}</button>`).join('')}</div>
     </div></div>`).join('');
   const all = v30CpResponses();
-  const list = all.filter(x=>(S.focus ? S.focus.indexOf(x.t)>-1 : true) && (F.sent==='all' || x.s===F.sent) && (F.survey==='all' || x.v===F.survey)
+  const list = all.filter(x=>(S.focus ? S.focus.indexOf(x.t)>-1 : true) && (F.sent==='all' || x.s===F.sent) && (F.survey==='all' ? v30CpSel().includes(x.v) : x.v===F.survey)
     && (F.topic==='all' || x.t===F.topic) && (!F.q || x.x.toLowerCase().includes(F.q.toLowerCase())));
   const topics = [...new Set(all.map(x=>x.t))].sort();
   const sname = k=>(V30_CP_SCOPES.find(s=>s[0]===k)||['',''])[1];
   r.innerHTML = `<div class="v30-cpage">
     <section class="v30-cp-main">
       <div class="v30-cp-head"><h1>Ask Copilot</h1>
-        <div class="v30-cp-scope" role="group" aria-label="Which surveys to ask about">${V30_CP_SCOPES.map(([k,l])=>`<button class="${S.scope===k?'on':''}" onclick="V30CP.scope='${k}';v30CpRender()">${l}</button>`).join('')}</div></div>
+        ${v30CpDD()}</div>
       <p class="v30-cp-me">${v30Svg('copilot',14)}Answers are tailored to you as <b>store manager</b>, using your goals: fix store problems and coach staff. <button onclick="v30CpChange()">Change</button></p>
       <div class="v30-cp-thread" id="v30-cp-thread">
         ${S.msgs.length ? msgs : `<div class="v30-cp-empty"><span class="v30-bulb">${v30Svg('copilot',24)}</span>
-          <h2>Ask anything about your survey responses</h2><p>Copilot reads every response in ${S.scope==='all'?'all your surveys':v30E(sname(S.scope))}, tells you what it found, and shows the responses and insights behind each answer.</p>
+          <h2>Ask anything about your survey responses</h2><p>Copilot reads every response in ${v30E(v30CpScopeText())}, tells you what it found, and shows the responses and insights behind each answer.</p>
           <div class="v30-cp-st">${V30_CP_STARTERS.map(q=>`<button onclick="v30CpAsk('${q.replace(/'/g,"\\'")}')">${v30E(q)}</button>`).join('')}</div></div>`}
       </div>
       <div class="v30-comp"><div class="v30-comp-row">
-        <input id="v30-cp-in" placeholder="Ask about ${S.scope==='all'?'all your surveys':v30E(sname(S.scope))}, for example “Why did satisfaction drop last week?”" onkeydown="if(event.key==='Enter'){event.preventDefault();v30CpAsk()}">
+        <input id="v30-cp-in" placeholder="Ask about ${v30E(v30CpScopeText())}, for example “Why did satisfaction drop last week?”" onkeydown="if(event.key==='Enter'){event.preventDefault();v30CpAsk()}">
         <button class="v30-send" aria-label="Ask" onclick="v30CpAsk()">${v30Svg('up',18)}</button></div></div>
     </section>
     <aside class="v30-cp-resp" aria-label="Responses">
@@ -86,7 +108,7 @@ function v30CpRender(scroll){
       <input class="v30-cp-search" placeholder="Search responses" value="${v30E(F.q)}" oninput="V30CP.f.q=this.value;v30CpRender();const i=document.querySelector('.v30-cp-search');i.focus();i.setSelectionRange(i.value.length,i.value.length)">
       <div class="v30-cp-fl">
         <select onchange="V30CP.f.sent=this.value;v30CpRender()"><option value="all">Any sentiment</option><option value="neg" ${F.sent==='neg'?'selected':''}>Negative</option><option value="pos" ${F.sent==='pos'?'selected':''}>Positive</option></select>
-        <select onchange="V30CP.f.survey=this.value;v30CpRender()"><option value="all">All surveys</option>${V30_CP_SCOPES.slice(1).map(([k,l])=>`<option value="${k}" ${F.survey===k?'selected':''}>${l}</option>`).join('')}</select>
+        <select onchange="V30CP.f.survey=this.value;v30CpRender()"><option value="all">${V30CP.scope==='all'?'All surveys':'Picked surveys'}</option>${V30_CP_SCOPES.slice(1).filter(([k])=>v30CpSel().includes(k)).map(([k,l])=>`<option value="${k}" ${F.survey===k?'selected':''}>${l}</option>`).join('')}</select>
         <select onchange="V30CP.f.topic=this.value;v30CpRender()"><option value="all">All topics</option>${topics.map(t=>`<option ${F.topic===t?'selected':''}>${v30E(t)}</option>`).join('')}</select>
       </div>
       <p class="v30-cp-n">${list.length} ${list.length===1?'response':'responses'}</p>

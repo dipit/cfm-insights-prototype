@@ -134,5 +134,5 @@ if(V30_ON){
   v30Go = function(mode, j){ const r = _v30Go2.apply(this, arguments); if(v30Booted && mode==='self' && j==='active') setTimeout(v30Tour2, 600); return r; };
   // About the data
   const n = document.getElementById('proto-notes');
-  if(n) n.insertAdjacentHTML('beforeend', `<br><b>December changes:</b> the first-time setup chat, the Ask Copilot page and its responses reuse the prototype’s existing figures and quotes. The cleanliness figures on Sun 20 Sep (7.6 out of 10 and 29 low-score comments), Khalid’s action plan and the two store examples on his shared insight are illustrative.`);
+  if(n) n.insertAdjacentHTML('beforeend', `<br><b>December changes:</b> the first-time setup chat, the Ask Copilot page and its responses reuse the prototype’s existing figures and quotes. The cleanliness figures on Sun 20 Sep (7.6 out of 10 and 29 low-score comments), Khalid’s action plan and the two store examples on his shared insight are illustrative. On the Ask Copilot page, the surveys after Returns & exchanges (Click & collect, Mobile app and others) and their response counts are sample data, added to show the survey picker with many surveys.`);
 }
