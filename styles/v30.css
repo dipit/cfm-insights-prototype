@@ -206,15 +206,18 @@ body.v30{padding-bottom:16px}
 .v30-tip-c p{font-size:14px!important}
 body.v30.v30-setup{padding-bottom:0}
 
-/* ═══ A — read cards ═══ */
-.v30 .insight-card:not(.v7-unread),.v30 .fol-card:not(.v7-unread),.v30 .shr-card:not(.v7-unread){background:#f6f7f9!important;box-shadow:none!important}
-/* 16 Dec: the priority edge keeps its full colour on read cards, so it never looks like a different priority */
-.v30 .insight-card:not(.v7-unread) .ic-title,.v30 .fol-card:not(.v7-unread) .ic-title,.v30 .shr-card:not(.v7-unread) .ic-title{font-weight:400!important;color:#1f2329}
-.v30 .insight-card:not(.v7-unread) .ic-sum,.v30 .fol-card:not(.v7-unread) .ic-sum,.v30 .shr-card:not(.v7-unread) .ic-sum{color:#6b7280}
-.v30 .insight-card:not(.v7-unread) .ic-sum b,.v30 .fol-card:not(.v7-unread) .ic-sum b,.v30 .shr-card:not(.v7-unread) .ic-sum b{font-weight:500;color:#42474f}
+/* ═══ A — read cards (16 Dec, stronger): unread cards are raised and bright, read cards are flat and quiet ═══ */
+.v30 .insight-card:not(.v7-unread),.v30 .fol-card:not(.v7-unread),.v30 .shr-card:not(.v7-unread){background:transparent!important;box-shadow:none!important;border-color:#dfe2e7!important}
+.v30 .insight-card:not(.v7-unread) .ic-foot,.v30 .fol-card:not(.v7-unread) .ic-foot,.v30 .shr-card:not(.v7-unread) .ic-foot{background:transparent!important}
+.v30 .insight-card:not(.v7-unread) .ic-title,.v30 .fol-card:not(.v7-unread) .ic-title,.v30 .shr-card:not(.v7-unread) .ic-title{font-weight:500!important;color:#5b616b!important}
+.v30 .insight-card:not(.v7-unread) .ic-sum,.v30 .fol-card:not(.v7-unread) .ic-sum,.v30 .shr-card:not(.v7-unread) .ic-sum{color:#8a909a}
+.v30 .insight-card:not(.v7-unread) .ic-sum b,.v30 .fol-card:not(.v7-unread) .ic-sum b,.v30 .shr-card:not(.v7-unread) .ic-sum b{font-weight:500;color:#6b7280}
+.v30 .insight-card:not(.v7-unread) .ic-unit{color:#8a909a}
 .v30 .insight-card:not(.v7-unread) .v9-when{color:#9aa0a8;font-weight:400}
-.v30 .insight-card:not(.v7-unread) .btn-pri,.v30 .fol-card:not(.v7-unread) .btn-pri,.v30 .shr-card:not(.v7-unread) .btn-pri{background:#fff!important;color:#1f2329!important;border:1px solid #d0d5dd!important}
-.v30 .insight-card:not(.v7-unread) .btn-pri svg{color:#1f2329}
+.v30 .insight-card:not(.v7-unread) .btn-pri,.v30 .fol-card:not(.v7-unread) .btn-pri,.v30 .shr-card:not(.v7-unread) .btn-pri{background:transparent!important;color:#42474f!important;border:1px solid #d0d5dd!important}
+.v30 .insight-card:not(.v7-unread) .btn-pri svg{color:#42474f}
+.v30 .insight-card.v7-unread{box-shadow:0 1px 3px rgba(16,24,40,.08),0 4px 12px rgba(16,24,40,.06)!important}
+.v30 .insight-card.v7-unread .v9-when::before{content:"New";display:inline-block;font-size:11px;font-weight:700;color:#1a56db;background:#e8f0fe;border-radius:999px;padding:1px 8px;margin-right:8px;vertical-align:1px}
 .v30 .ic-stat .ic-unit{max-width:210px;margin-left:auto}
 
 /* C — priority colours */
