@@ -208,7 +208,7 @@ body.v30.v30-setup{padding-bottom:0}
 
 /* ═══ A — read cards ═══ */
 .v30 .insight-card:not(.v7-unread),.v30 .fol-card:not(.v7-unread),.v30 .shr-card:not(.v7-unread){background:#f6f7f9!important;box-shadow:none!important}
-.v30 .insight-card:not(.v7-unread)::before,.v30 .fol-card:not(.v7-unread)::before,.v30 .shr-card:not(.v7-unread)::before{opacity:.4}
+/* 16 Dec: the priority edge keeps its full colour on read cards, so it never looks like a different priority */
 .v30 .insight-card:not(.v7-unread) .ic-title,.v30 .fol-card:not(.v7-unread) .ic-title,.v30 .shr-card:not(.v7-unread) .ic-title{font-weight:400!important;color:#1f2329}
 .v30 .insight-card:not(.v7-unread) .ic-sum,.v30 .fol-card:not(.v7-unread) .ic-sum,.v30 .shr-card:not(.v7-unread) .ic-sum{color:#6b7280}
 .v30 .insight-card:not(.v7-unread) .ic-sum b,.v30 .fol-card:not(.v7-unread) .ic-sum b,.v30 .shr-card:not(.v7-unread) .ic-sum b{font-weight:500;color:#42474f}
