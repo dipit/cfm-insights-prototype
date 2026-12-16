@@ -44,7 +44,7 @@ function v30Go(mode, j){
   v30Mode = mode; v30J = j || V30_MODES[mode].journeys[0][0];
   try{ localStorage.setItem('v30-view', v30Mode+'|'+v30J); }catch(e){}
   v30PaintBar();
-  document.body.classList.remove('v30-setup');
+  document.body.classList.remove('v30-setup'); v30AdminLine(false);
   if(typeof v30SetupLeave==='function') v30SetupLeave();
   if(typeof v15AdminMode==='function') v15AdminMode(false);
   if(typeof v15Close==='function') v15Close();
@@ -56,10 +56,17 @@ function v30Go(mode, j){
     return;
   }
   if(mode==='self' && v30J==='away'){ setJourney('away'); if(typeof v30WelcomeBack==='function') v30WelcomeBack(); return; }
-  if(mode==='admin' && v30J==='first'){ setJourney('first-ready'); return; }
+  if(mode==='admin' && v30J==='first'){ setJourney('first-ready'); v30AdminLine(true); return; }
   setJourney('returning');
 }
 
+/* Push: the one visible difference is that the admin set the feed up */
+function v30AdminLine(on){
+  document.querySelectorAll('.v30-admin-line').forEach(e=>e.remove());
+  const b = document.getElementById('first-ready-banner'); if(!on || !b) return;
+  const t = [...b.querySelectorAll('p,div,span')].find(e=>/Your insights feed is ready/.test(e.textContent) && e.children.length<4) || b;
+  t.insertAdjacentHTML('beforeend', '<span class="v30-admin-line">Your admin set this up for you: Store managers · Store experience and Online experience surveys.</span>');
+}
 function v30PaintBar(){
   const top = document.getElementById('v30-top'); if(!top) return;
   top.querySelector('.v30-js').innerHTML = V30_MODES[v30Mode].journeys.map(([k,l])=>

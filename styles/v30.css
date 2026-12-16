@@ -341,3 +341,7 @@ body.v30.v30-setup{padding-bottom:0}
 .v30-wb-o small{display:block;font-size:12px;color:#6b7280;margin-top:1px}
 .v30-wb-ft{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
 .v30-wb-ft .pri{display:inline-flex;align-items:center;gap:6px}
+
+/* 16 Dec (approved): only the views still in use stay under "Other views" — Email digests, Admin setup and About the data */
+.v30 .v30-old .journey-btn[data-state],.v30 #start-from-home,.v30 #v24-tour-btn,.v30 #open-in-survey,.v30 #open-in-survey-pc,.v30 #open-use-cases,.v30 #open-card-types,.v30 #open-nav-options{display:none!important}
+.v30-admin-line{display:block;font-size:12.5px;color:#42474f;margin-top:2px}
