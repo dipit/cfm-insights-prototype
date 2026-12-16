@@ -492,3 +492,7 @@ body.v30.v30-setup{padding-bottom:0}
 .v30-cp-me svg{display:inline;vertical-align:-2px;margin-right:4px}
 .v30-cp-tools{display:flex;align-items:center;gap:8px}
 .v30-cp-rh .v30-cp-x{margin-left:auto}
+/* platform menu items (Programs, Audience Management, Creative Library) */
+.v30 .v30-plat{position:relative;padding-right:16px}
+.v30 .v30-plat span{overflow:visible;letter-spacing:-.1px}
+.v30 .v30-i .v30-tri{position:absolute;right:6px;font-style:normal;font-size:10px;color:#42474f}
