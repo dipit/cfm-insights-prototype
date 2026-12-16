@@ -115,6 +115,7 @@ function v30Cancel(){
 /* ── steps ── */
 function v30Next(){ const k = v30Keys().find(k=>!V30S.done[k]); return k || V30_REV; }
 function v30Finish(k, patch){
+  if(k===1 && !V30S.done[2]) v30Preset();
   if(V30S.done[k]) V30S.edited[k] = true;
   V30S.done[k] = true;
   Object.assign(V30S, patch||{});
@@ -132,7 +133,22 @@ function v30Send(){
   if([2,3,5,6].includes(k)){ if(t) V30S.lists[k].push({l:t, s:t, h:'Added by you', on:true, d:'', g: k===3 ? 'Added by you' : undefined}); return v30Finish(k); }
   if(k===V30_REV && t){ V30S.lists[2].push({l:t, s:t, h:'Added by you', on:true}); V30S.edited[2] = true; V30S.draft = ''; v30Render(true); }
 }
+/* 16 Dec: the recommended setup follows the role — store manager, area manager, or checkout and payments */
+const V30_PRESETS = {
+  'Store manager':        {goals:['Fix store problems','Coach staff'], metrics:['Overall satisfaction, store','Overall satisfaction, online'], freq:'Weekly', alerts:['Satisfaction drops','Complaint spikes','Response drops']},
+  'Area manager':         {goals:['Compare with other stores','Raise with head office'], metrics:['Overall satisfaction, store','NPS'], freq:'Weekly', alerts:['Satisfaction drops','Complaint spikes']},
+  'Checkout and payments':{goals:['Fix store problems','Check changes worked'], metrics:['Overall satisfaction, store','Overall satisfaction, online'], freq:'Daily', alerts:['Complaint spikes']}
+};
+function v30Preset(){
+  if(V30S.mode==='admin') return;
+  const p = V30_PRESETS[v30RoleName(V30S.role)]; if(!p) return;
+  V30S.lists[2].forEach(o=>{ if(o.h==='Added by you') return; o.on = p.goals.includes(o.s); o.h = o.on ? 'From your answer' : ''; });
+  V30S.lists[3].forEach(o=>{ if(o.h==='Added by you') return; o.on = p.metrics.includes(o.s); });
+  V30S.lists[5].forEach(o=>{ if(o.h==='Added by you') return; o.on = p.alerts.includes(o.s); });
+  V30S.freq = p.freq;
+}
 function v30Skip(){
+  if(!V30S.done[1]) v30Preset();
   v30Keys().forEach(k=>V30S.done[k] = true);
   if(V30S.mode==='admin' && !String(V30S.role).trim() && typeof V30_SUGG!=='undefined'){ V30S.role = V30_SUGG[0].role; V30S.sid = 'sm'; }
   if(V30S.mode==='admin' && !V30S.groups.length) V30S.groups = ['Store managers'];
