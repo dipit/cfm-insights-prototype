@@ -1,4 +1,5 @@
-/* Main menu: the platform's Programs, Audience Management and Creative Library, after Insights & alerts.
+/* Main menu: the platform's Programs at the top (Home removed), then Ask Copilot and Insights & alerts,
+   then Audience Management and Creative Library.
    They look and hover like the other items but don't open anything. */
 (function(){
   if(typeof V30_ON==='undefined' || !V30_ON) return;
@@ -11,8 +12,13 @@
   function add(){
     const ins = document.querySelector('#v30-nav .v30-l1 [data-l1="insights"]');
     if(!ins || document.querySelector('#v30-nav [data-l1="programs"]')) return;
-    ins.insertAdjacentHTML('afterend', ITEMS.map(([k,l,ic,more])=>
-      `<button class="v30-i v30-plat" data-l1="${k}" type="button">${v30Svg(ic)}<span>${l}</span>${more?'<i class="v30-tri" aria-hidden="true">▸</i>':''}</button>`).join(''));
+    const btn = ([k,l,ic,more])=>
+      `<button class="v30-i v30-plat" data-l1="${k}" type="button">${v30Svg(ic)}<span>${l}</span>${more?'<i class="v30-tri" aria-hidden="true">▸</i>':''}</button>`;
+    ins.insertAdjacentHTML('afterend', ITEMS.slice(1).map(btn).join(''));
+    const home = document.querySelector('#v30-nav .v30-l1 [data-l1="home"]');
+    const first = home || document.querySelector('#v30-nav .v30-l1 [data-l1="copilot"]');
+    first.insertAdjacentHTML('beforebegin', btn(ITEMS[0]));
+    if(home) home.remove();
   }
   add();
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', add);
