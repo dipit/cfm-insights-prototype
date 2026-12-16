@@ -49,14 +49,15 @@ function v30Go(mode, j){
   if(typeof v15AdminMode==='function') v15AdminMode(false);
   if(typeof v15Close==='function') v15Close();
   v30Fit(); scrollTo(0,0);
-  if(mode==='admin' && v30J==='setup'){ v15Journey(); return; }
+  document.body.classList.remove('v30-mailon'); if(typeof v30Me==='function') v30Me(false);
+  if(mode==='admin' && v30J==='setup'){ if(typeof v30AdminStart==='function'){ setJourney('returning'); v30AdminStart(); } else v15Journey(); return; }
   v30NavLevel(2);
   if(mode==='self' && v30J==='first'){
     if(typeof v30SetupEnter==='function') v30SetupEnter(); else setJourney('not-setup');
     return;
   }
   if(mode==='self' && v30J==='away'){ setJourney('away'); if(typeof v30WelcomeBack==='function') v30WelcomeBack(); return; }
-  if(mode==='admin' && v30J==='first'){ setJourney('first-ready'); v30AdminLine(true); return; }
+  if(mode==='admin' && v30J==='first'){ if(typeof v30Email==='function'){ v30Email(); return; } setJourney('first-ready'); v30AdminLine(true); return; }
   setJourney('returning');
 }
 
