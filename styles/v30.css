@@ -486,3 +486,5 @@ body.v30.v30-setup{padding-bottom:0}
 .v30-ddf .v30-btn{height:30px;padding:0 12px;font-size:12.5px}
 .v30-cp-me{display:block!important}
 .v30-cp-me svg{display:inline;vertical-align:-2px;margin-right:4px}
+.v30-cp-tools{display:flex;align-items:center;gap:8px}
+.v30-cp-rh .v30-cp-x{margin-left:auto}

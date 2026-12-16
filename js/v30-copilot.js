@@ -30,7 +30,7 @@ function v30CpDD(){
 }
 document.addEventListener('click', e=>{ if(!e.target.isConnected) return; if(V30CPdd.open && !e.target.closest('.v30-dd') && document.getElementById('v30-cp')){ V30CPdd.open = false; V30CPdd.q = ''; v30CpRender(); } });
 const V30_CP_STARTERS = ['Why did satisfaction change this period?','What are people saying about checkout and payments?','What do unhappy shoppers mention most?','Which part of the visit is rated lowest right now?'];
-let V30CP = {scope:'all', msgs:[], f:{sent:'all', survey:'all', topic:'all', q:''}, focus:null};
+let V30CP = {scope:'all', msgs:[], f:{sent:'all', survey:'all', topic:'all', q:''}, focus:null, resp:false};   // the Responses panel starts collapsed (16 Dec)
 
 /* open-text answers to "What could we improve?" — the quotes already used across the prototype */
 function v30CpResponses(){
@@ -68,7 +68,7 @@ function v30CpAsk(q){
   V30CP.focus = topics.length ? topics : null;
   v30CpRender(true);
 }
-function v30CpFocus(i){ const m = V30CP.msgs[i]; V30CP.focus = m && m.topics.length ? m.topics : null; v30CpRender(); }
+function v30CpFocus(i){ const m = V30CP.msgs[i]; V30CP.focus = m && m.topics.length ? m.topics : null; V30CP.resp = true; v30CpRender(); }
 function v30CpOpenInsight(id){
   v30CpLeave(); v30NavLevel(2); v30L2('seg-insights');
   setTimeout(()=>{ const c = document.querySelector(`#card-grid .insight-card[data-id="${id}"]`); if(c) openInvestigate(c); }, 150);
@@ -91,7 +91,7 @@ function v30CpRender(scroll){
   r.innerHTML = `<div class="v30-cpage">
     <section class="v30-cp-main">
       <div class="v30-cp-head"><h1>Ask Copilot</h1>
-        ${v30CpDD()}</div>
+        <div class="v30-cp-tools">${v30CpDD()}${V30CP.resp?'':`<button class="v30-btn" onclick="V30CP.resp=true;v30CpRender()">${v30Svg('list',15)}Read responses</button>`}</div></div>
       <p class="v30-cp-me">${v30Svg('copilot',14)}Answers are tailored to you as <b>store manager</b>, using your goals: fix store problems and coach staff. <button onclick="v30CpChange()">Change</button></p>
       <div class="v30-cp-thread" id="v30-cp-thread">
         ${S.msgs.length ? msgs : `<div class="v30-cp-empty"><span class="v30-bulb">${v30Svg('copilot',24)}</span>
@@ -102,8 +102,8 @@ function v30CpRender(scroll){
         <input id="v30-cp-in" placeholder="Ask about ${v30E(v30CpScopeText())}, for example “Why did satisfaction drop last week?”" onkeydown="if(event.key==='Enter'){event.preventDefault();v30CpAsk()}">
         <button class="v30-send" aria-label="Ask" onclick="v30CpAsk()">${v30Svg('up',18)}</button></div></div>
     </section>
-    <aside class="v30-cp-resp" aria-label="Responses">
-      <div class="v30-cp-rh"><h3>Responses</h3><span>What could we improve?</span></div>
+    ${V30CP.resp ? `<aside class="v30-cp-resp" aria-label="Responses">
+      <div class="v30-cp-rh"><h3>Responses</h3><span>What could we improve?</span><button class="iconbtn v30-cp-x" title="Close" onclick="V30CP.resp=false;V30CP.focus=null;v30CpRender()">✕</button></div>
       ${S.focus ? `<p class="v30-cp-focus">Showing the responses behind your last answer · <button onclick="V30CP.focus=null;v30CpRender()">Show all</button></p>` : ''}
       <input class="v30-cp-search" placeholder="Search responses" value="${v30E(F.q)}" oninput="V30CP.f.q=this.value;v30CpRender();const i=document.querySelector('.v30-cp-search');i.focus();i.setSelectionRange(i.value.length,i.value.length)">
       <div class="v30-cp-fl">
@@ -113,7 +113,7 @@ function v30CpRender(scroll){
       </div>
       <p class="v30-cp-n">${list.length} ${list.length===1?'response':'responses'}</p>
       <div class="v30-cp-list">${list.map(x=>`<div class="v30-cp-r"><i class="${x.s}"></i><div><p class="v30-cp-rm"><b>${v30E(x.t)}</b> · ${v30E(sname(x.v))}</p><p>“${v30E(x.x)}”</p></div></div>`).join('') || '<p class="v30-cp-none">No responses match these filters.</p>'}</div>
-    </aside></div>`;
+    </aside>` : ""}</div>`;
   const t = document.getElementById('v30-cp-thread'); if(t && scroll) t.scrollTop = t.scrollHeight;
 }
 
