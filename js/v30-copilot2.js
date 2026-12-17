@@ -70,7 +70,7 @@
     return `<aside class="v30-chats" aria-label="Chats">
       <button class="v30-btn v30-newchat" onclick="v30CpNew()">${v30Svg('plus',15)}New chat</button>
       <p class="v30-chats-h">Chats</p>
-      ${list.map(c=>`<button class="v30-chat${V30CP.chat===c.id?' on':''}" onclick="v30CpOpenChat('${c.id}')">${v30Svg('chat',14)}<span><b>${v30E(c.q)}</b><small>${c.when}</small></span></button>`).join('')}
+      ${list.map(c=>`<button class="v30-chatli${V30CP.chat===c.id?' on':''}" onclick="v30CpOpenChat('${c.id}')">${v30Svg('chat',14)}<span><b>${v30E(c.q)}</b><small>${c.when}</small></span></button>`).join('')}
     </aside>`;
   }
 

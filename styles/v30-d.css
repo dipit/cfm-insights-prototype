@@ -5,14 +5,14 @@
 .v30-chats{width:250px;flex-shrink:0;display:flex;flex-direction:column;gap:2px;background:#fff;border:1px solid #e4e7ec;border-radius:16px;padding:14px 10px;overflow-y:auto}
 .v30-newchat{justify-content:center;margin:0 4px 10px}
 .v30-chats-h{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#98a2b3;margin:4px 8px 6px}
-.v30-chat{display:flex;gap:8px;align-items:flex-start;text-align:left;border:0;background:none;border-radius:8px;padding:8px;cursor:pointer;color:#475467}
-.v30-chat svg{flex-shrink:0;margin-top:2px}
-.v30-chat span{min-width:0}
-.v30-chat b{display:block;font-size:13px;font-weight:500;color:#1f2329;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:190px}
-.v30-chat small{font-size:11.5px;color:#98a2b3}
-.v30-chat:hover{background:#f6f7f9}
-.v30-chat.on{background:#eef4ff}
-.v30-chat.on b{color:#1a56db}
+.v30-chatli{display:flex;gap:8px;align-items:flex-start;text-align:left;border:0;background:none;border-radius:8px;padding:8px;cursor:pointer;color:#475467}
+.v30-chatli svg{flex-shrink:0;margin-top:2px}
+.v30-chatli span{min-width:0}
+.v30-chatli b{display:block;font-size:13px;font-weight:500;color:#1f2329;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:190px}
+.v30-chatli small{font-size:11.5px;color:#98a2b3}
+.v30-chatli:hover{background:#f6f7f9}
+.v30-chatli.on{background:#eef4ff}
+.v30-chatli.on b{color:#1a56db}
 .v30-cp-mem{display:flex;align-items:center;gap:6px;font-size:12.5px;color:#667085;margin:6px 0 4px}
 .v30-cp-mem svg{color:#5b3fd1}
 
@@ -83,7 +83,7 @@
 .v30-fr-s{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#98a2b3;margin:14px 0 6px}
 .v30-fr-kv{display:grid;grid-template-columns:110px 1fr;gap:6px 10px;font-size:13px;margin-bottom:16px}
 .v30-fr-kv span{color:#667085}.v30-fr-kv b{font-weight:500;color:#1f2329}
-.v30-chat{flex:0 0 auto;height:auto}
+.v30-chatli{flex:0 0 auto;height:auto}
 .v30-comp2 .v30-ddm input[type=checkbox]{flex:none;width:auto;padding:0}
 .v30-comp2 .v30-ddm input[id]{flex:none;width:100%}
 .v30-rp-fl select{width:auto!important;flex:none!important;max-width:240px}
