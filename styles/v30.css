@@ -498,3 +498,14 @@ body.v30.v30-setup{padding-bottom:0}
 .v30 .v30-i .v30-tri{position:absolute;right:6px;font-style:normal;font-size:10px;color:#42474f}
 /* drill-down Archive button with its label */
 .v30 .v9-ib.v30-arch-l{width:auto;display:inline-flex;align-items:center;gap:6px;padding:0 10px;font-size:13px;font-weight:500;color:#1f2329}
+/* 17 Dec — call with Pradeep */
+/* 8  cards: more room between tags, title and description */
+.v30 .insight-card .ic-title{margin:6px 0 6px!important}
+/* 9  the Copilot answer box inherited the bold "big number" style; back to normal text */
+.v30 .v6-dock.big{font-weight:400;font-family:inherit;letter-spacing:normal}
+/* 10 suggested questions wrap instead of being cut off */
+.v30 .cp-sugg{flex-wrap:wrap!important;overflow:visible!important;row-gap:6px}
+/* 11 share pop-up: label on its own line, Export as PDF and Copy external link side by side */
+.v30-sh-more{flex-wrap:wrap}
+.v30-sh-more > span:first-child{flex-basis:100%}
+.v30-sh-more .v30-sp{display:none}
