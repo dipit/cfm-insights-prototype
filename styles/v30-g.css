@@ -21,3 +21,8 @@
 .v30-wbb-x{position:absolute;top:8px;right:8px;border:0;background:none;color:#98a2b3;cursor:pointer;font-size:12px}
 .v30-wbb-go{display:inline-flex;align-items:center;gap:6px;margin-top:10px;border:0;border-radius:8px;background:#5b3fd1;color:#fff;font-size:12.5px;font-weight:500;padding:7px 11px;cursor:pointer}
 .v30-wbb-go:hover{background:#4a2fc0}
+/* Insights Feeds empty state */
+.v30-empty2{display:flex;flex-direction:column;align-items:center;text-align:center;gap:0}
+.v30-empty2 h2{margin-top:14px}
+.v30-empty-p{font-size:14px;color:#667085;margin:6px 0 18px;max-width:440px;line-height:1.5}
+.v30-empty-n{display:flex;align-items:center;gap:6px;font-size:13px;color:#93370d;margin-top:14px}
