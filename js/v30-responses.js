@@ -76,16 +76,16 @@
     </div>`;
   }
   function full(x){
-    const row = (q,a)=>`<div class="v30-fr-r"><p class="v30-fr-q">${v30E(q)}</p><p class="v30-fr-a">${a}</p></div>`;
-    return `<aside class="v30-fr" aria-label="Full response">
-      <div class="v30-fr-h"><div><h3>Response ${x.id}</h3><p>${v30E(SNAME[x.v])} · ${x.date}</p></div><button class="iconbtn" title="Close" onclick="V30R.open=null;v30RpRender()">✕</button></div>
-      <div class="v30-fr-b">
+    const row = (q,a)=>`<div class="v30-rfr-r"><p class="v30-rfr-q">${v30E(q)}</p><p class="v30-rfr-a">${a}</p></div>`;
+    return `<aside class="v30-rfr" aria-label="Full response">
+      <div class="v30-rfr-h"><div><h3>Response ${x.id}</h3><p>${v30E(SNAME[x.v])} · ${x.date}</p></div><button class="iconbtn" title="Close" onclick="V30R.open=null;v30RpRender()">✕</button></div>
+      <div class="v30-rfr-b">
         ${row('How likely are you to recommend us to a friend? (0–10)', `<span class="v30-nps ${x.grp}">${x.nps}</span> ${GRP[x.grp][0]}`)}
         ${row('Overall, how satisfied were you with your visit? (1–10)', x.sat)}
         ${x.v==='store' ? row('How clean were the store and fitting rooms? (1–10)', x.rate.clean) + row('How helpful were our staff? (1–10)', x.rate.staff) + row('How satisfied were you with the checkout wait? (1–10)', x.rate.check) : row('How satisfied were you with the delivery? (1–10)', x.rate.check)}
         ${row(QTEXT[x.v], `<span>“${hl(x.x)}”</span><span class="v30-rc-t ${x.s}"><i></i>${v30E(x.t)}</span>`)}
-        <p class="v30-fr-s">Details</p>
-        <div class="v30-fr-kv"><span>Store</span><b>${v30E(x.store)}</b><span>Visit type</span><b>${x.visit}</b><span>Date</span><b>${x.date} 2026</b><span>Respondent</span><b>${x.id}</b></div>
+        <p class="v30-rfr-s">Details</p>
+        <div class="v30-rfr-kv"><span>Store</span><b>${v30E(x.store)}</b><span>Visit type</span><b>${x.visit}</b><span>Date</span><b>${x.date} 2026</b><span>Respondent</span><b>${x.id}</b></div>
         <button class="v30-btn" onclick="v30RpAsk(${x.i})">${v30Svg('copilot',14)}Ask Copilot about responses like this</button>
       </div></aside>`;
   }
