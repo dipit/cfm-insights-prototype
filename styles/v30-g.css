@@ -26,3 +26,5 @@
 .v30-empty2 h2{margin-top:14px}
 .v30-empty-p{font-size:14px;color:#667085;margin:6px 0 18px;max-width:440px;line-height:1.5}
 .v30-empty-n{display:flex;align-items:center;gap:6px;font-size:13px;color:#93370d;margin-top:14px}
+/* the Feeds manager warning has the class "inline", which the live Tailwind turns into display:inline; keep the pill */
+.v30-warn.inline{display:inline-flex!important}
