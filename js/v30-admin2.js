@@ -82,11 +82,12 @@
 
   V30_SCREENS.finish = function(){
     const S = V30S, n = v30People(), F = S.lists[6], on = F.filter(o=>o.on).length;
-    const chips = [v30RoleName(S.role), ...v30On(2), ...v30On(3), [S.freq, ...v30On(4)].join(' · '), ...(v30On(5).length ? [v30On(5).length+' instant alerts'] : [])];
+    const sumRow = (k, vals)=>`<div class="v30-fn-sr"><span>${k}</span><div class="v30-pv">${vals.length ? vals.map(c=>`<span>${v30E(c)}</span>`).join('') : '<em>None</em>'}</div></div>`;
     return `<div class="v30-page">${v30Head()}
       <div class="v30-fn">
-        <div class="v30-fn-sum"><div><p class="v30-fn-k">From your chat with Copilot</p><div class="v30-pv">${chips.map(c=>`<span>${v30E(c)}</span>`).join('')}</div></div>
-          <button class="v30-link left" onclick="V30S.phase='chat';V30S.active=V30_REV;v30Render(true)">Back to chat</button></div>
+        <div class="v30-fn-sum"><div class="v30-fn-sh"><p class="v30-fn-k">From your chat with Copilot</p>
+            <button class="v30-btn" onclick="V30S.phase='chat';V30S.active=V30_REV;v30Render(true)">${v30Svg('edit',14)}Edit in chat</button></div>
+          ${sumRow('Role', [v30RoleName(S.role)])}${sumRow('Goals', v30On(2))}${sumRow('Key metrics', v30On(3))}${sumRow('Updates', [S.freq, ...v30On(4)])}${sumRow('Instant alerts', v30On(5))}</div>
 
         <section class="v30-fn-s"><h3>Who gets this feed</h3><p>Pick user groups, people, or both. Everyone you add can still adjust their own feed if you allow it below.</p>
           <div class="v30-fn-row"><div><p class="v30-grp-l">User groups</p>${dd('groups')}</div><div><p class="v30-grp-l">Users</p>${dd('users')}</div></div>

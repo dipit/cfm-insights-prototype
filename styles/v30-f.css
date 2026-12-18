@@ -29,3 +29,9 @@
 .v30-rank button{width:26px;height:26px;border:1px solid #d0d5dd;border-radius:6px;background:#fff;color:#344054;cursor:pointer;font-size:13px}
 .v30-rank button:disabled{opacity:.35;cursor:default}
 .v30-rankp{display:flex;align-items:center;gap:6px;font-size:13px;color:#475467;margin:8px 0 10px}
+.v30-fn-sum{display:block}
+.v30-fn-sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.v30-fn-sh .v30-btn{white-space:nowrap}
+.v30-fn-sr{display:grid;grid-template-columns:120px 1fr;gap:10px;align-items:start;padding:7px 0;border-top:1px solid #f2f4f7}
+.v30-fn-sr > span{font-size:12.5px;color:#667085;padding-top:4px}
+.v30-fn-sr em{font-style:normal;font-size:13px;color:#98a2b3}
