@@ -1,0 +1,23 @@
+/* 18 Dec — setup chat (typed replies, compact key metrics, delivery icons) and the welcome-back bubble */
+.v30-mgrid{display:grid;grid-template-columns:1fr;gap:6px;margin:10px 0 4px;max-width:560px}
+.v30-mc{display:flex;align-items:center;gap:8px;border:1px solid #e4e7ec;border-radius:10px;padding:8px 10px;cursor:pointer;background:#fff;min-width:0}
+.v30-mc.on{border-color:#bcd3fb;background:#f5f8ff}
+.v30-mc input{flex:none;margin:0}
+.v30-mc b{font-size:13.5px;font-weight:500;color:#1f2329;white-space:nowrap}
+.v30-mc small{font-size:12px;color:#98a2b3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.v30-mc small::before{content:"· ";}
+.v30-mc em{margin-left:auto;flex:none;font-style:normal;font-size:11px;color:#475467;background:#f2f4f7;border-radius:999px;padding:1px 7px}
+.v30-chi{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;margin-right:10px}
+.v30-chi svg{width:16px;height:16px}
+.v30-chi.spr{background:#1f2329}
+.v30-chi.mail{background:#1a73e8}
+.v30-chi.slack{background:#fff;border:1px solid #e4e7ec}
+.v30-chi.teams{background:#5059c9}
+.v30-reply{margin-top:10px}
+#v30-wbb .v30-wbb{position:relative;width:300px;background:#fff;border:1px solid #d6c9ff;border-radius:12px;box-shadow:0 10px 30px rgba(16,24,40,.14);padding:12px 14px}
+#v30-wbb .v30-wbb::before{content:"";position:absolute;top:-7px;right:40px;width:12px;height:12px;background:#fff;border-left:1px solid #d6c9ff;border-top:1px solid #d6c9ff;transform:rotate(45deg)}
+#v30-wbb p{font-size:13px;line-height:1.5;color:#344054;padding-right:16px}
+#v30-wbb p b{color:#101828}
+.v30-wbb-x{position:absolute;top:8px;right:8px;border:0;background:none;color:#98a2b3;cursor:pointer;font-size:12px}
+.v30-wbb-go{display:inline-flex;align-items:center;gap:6px;margin-top:10px;border:0;border-radius:8px;background:#5b3fd1;color:#fff;font-size:12.5px;font-weight:500;padding:7px 11px;cursor:pointer}
+.v30-wbb-go:hover{background:#4a2fc0}
